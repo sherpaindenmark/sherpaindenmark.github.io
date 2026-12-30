@@ -180,6 +180,20 @@
       </div>
 
       <div class="grid md:grid-cols-3 gap-6" id="events-grid">
+                <article data-category="puja" class="event-card bg-parchment rounded-2xl p-6 border border-amber-100 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold mb-3">
+              <span class="bg-red-100 text-maroon px-3 py-1 rounded-full" data-i18n="catPuja">Puja &amp; Prayers</span>
+              <span class="text-slate-500">February 7, 2027</span>
+            </div>
+            <h3 class="font-bold text-lg text-royal mb-2" data-i18n="evLhapsoTitle">Lhapso Puja</h3>
+            <p class="text-sm text-slate-600 mb-4" data-i18n="evLhapsoDesc">Join Sherpa Kyidug Denmark for our community Lhapso Puja, incense offerings, and prayers for peace, harmony, and good fortune.</p>
+            <div class="text-xs text-slate-500 space-y-1">
+              <p>&#128205; Søndergårds Haver Havekoloni 249, 5220 Odense</p>
+            </div>
+          </div>
+          <button onclick="openRsvp('Lhapso Puja - Feb 7, 2027')" class="mt-5 w-full bg-royal hover:bg-blue-900 text-white text-sm font-bold py-2.5 rounded-xl transition" data-i18n="btnRsvp">RSVP Now</button>
+        </article>
         <article data-category="festival" class="event-card bg-parchment rounded-2xl p-6 border border-amber-100 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between text-xs font-bold mb-3">
@@ -387,7 +401,7 @@
     ];
 
     const i18n = {
-      en: {
+      en: {Inside the en: { section (right below ev1Desc: ...), add:
         brandName: "Sherpa Kyidug Denmark",
         navAbout: "About",
         navEvents: "Events",
@@ -440,7 +454,8 @@
         supportHeading: "Support Our Community",
         supportDesc: "Your contributions help us organize festivals, pujas, and community support activities in Denmark."
       },
-      ne: {
+      ne: {        evLhapsoTitle: "ल्हाप्सो पूजा",
+        evLhapsoDesc: "शान्ति, सद्भाव र शुभ कामनाका लागि शेर्पा किदुक डेनमार्कको सामुदायिक ल्हाप्सो पूजा तथा प्रार्थना कार्यक्रममा सहभागी हुनुहोस्।",
         brandName: "शेर्पा किदुक डेनमार्क",
         navAbout: "हाम्रो बारेमा",
         navEvents: "कार्यक्रमहरू",
