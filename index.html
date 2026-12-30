@@ -1,594 +1,756 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sherpa Kyidug Denmark | शेर्पा किदुक डेनमार्क</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            royal: '#163274',
-            maroon: '#7A1C1C',
-            saffron: '#D97706',
-            gold: '#F59E0B',
-            parchment: '#FAF7F2',
-          },
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    html { scroll-behavior: smooth; }
-    .prayer-bar {
-      background: linear-gradient(90deg, #1E40AF 0%, #1E40AF 20%, #FFFFFF 20%, #FFFFFF 40%, #B91C1C 40%, #B91C1C 60%, #15803D 60%, #15803D 80%, #EAB308 80%, #EAB308 100%);
-    }
-    .modal-backdrop {
-      background-color: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(4px);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sherpa Kyidug Denmark - Preserving Sherpa culture, unity and Buddhist heritage.">
+<title>Sherpa Kyidug Denmark | शेर्पा किदुक डेनमार्क</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue:#163274;
+  --maroon:#7A1C1C;
+  --gold:#F2AE32;
+  --cream:#FAF7F2;
+  --text:#263247;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:85px}
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--text);
+  font-family:'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;
+}
+button,input {font:inherit}
+button,a {cursor:pointer}
+a {text-decoration:none}
+.prayer-bar {
+  height:6px;
+  background:linear-gradient(90deg,#1E40AF 20%,white 20% 40%,#B91C1C 40% 60%,#15803D 60% 80%,#EAB308 80%);
+}
+header {
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:20;
+  box-shadow:0 2px 12px #0000000c;
+}
+.nav {
+  max-width:1200px;
+  margin:auto;
+  padding:12px 20px;
+  min-height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--blue);
+  font-weight:800;
+}
+.logo {
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  border:3px solid var(--gold);
+  background:var(--blue);
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:11px;
+  text-align:center;
+}
+.logo img {width:100%;height:100%;object-fit:cover;border-radius:50%}
+.nav-links {display:flex;gap:20px;align-items:center}
+.nav-links a {color:var(--blue);font-size:13px;font-weight:700}
+.nav-links a:hover {color:var(--maroon)}
+.lang {
+  display:flex;
+  background:#f0f2f6;
+  padding:3px;
+  border-radius:25px;
+}
+.lang button {
+  border:0;
+  background:transparent;
+  padding:7px 10px;
+  border-radius:20px;
+  font-size:12px;
+}
+.lang button.active {background:var(--blue);color:white}
+.menu-btn {
+  display:none;
+  background:white;
+  border:1px solid #ddd;
+  border-radius:8px;
+  padding:8px;
+}
+.mobile-menu {
+  display:none;
+  padding:12px 20px;
+  background:white;
+  border-top:1px solid #eee;
+}
+.mobile-menu a {
+  display:block;
+  padding:10px;
+  color:var(--blue);
+  font-weight:700;
+}
+.hero {
+  background:linear-gradient(120deg,#10285d,#21448b 60%,#741e2a);
+  color:white;
+  padding:75px 20px;
+}
+.hero-inner {
+  max-width:1150px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:35px;
+  align-items:center;
+}
+.hero h1 {
+  font-size:clamp(30px,4.5vw,52px);
+  line-height:1.15;
+  margin:20px 0;
+}
+.hero p {line-height:1.8;color:#e3eaff}
+.badge {
+  display:inline-block;
+  background:#ffffff20;
+  border:1px solid #ffffff50;
+  border-radius:30px;
+  padding:8px 14px;
+  font-size:12px;
+}
+.btn {
+  display:inline-block;
+  border:0;
+  border-radius:30px;
+  padding:13px 22px;
+  font-weight:800;
+  margin:8px 5px 0 0;
+}
+.btn-gold {background:var(--gold);color:#18233a}
+.btn-white {background:#ffffff20;color:white;border:1px solid #ffffff70}
+.hero-card {
+  background:#ffffff16;
+  border:1px solid #ffffff50;
+  border-radius:25px;
+  padding:35px 20px;
+  text-align:center;
+}
+.hero-emblem {
+  width:135px;
+  height:135px;
+  margin:auto;
+  border-radius:50%;
+  border:5px solid var(--gold);
+  background:var(--blue);
+  display:grid;
+  place-items:center;
+  font-weight:800;
+  font-size:18px;
+}
+section {padding:65px 20px}
+.container {max-width:1150px;margin:auto}
+.section-head {text-align:center;max-width:700px;margin:0 auto 35px}
+.eyebrow {
+  color:#b66a12;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+h2 {color:var(--blue);font-size:30px;margin:10px 0}
+.muted {color:#64748b;line-height:1.8;font-size:14px}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.card {
+  background:white;
+  border:1px solid #eee2cd;
+  border-radius:18px;
+  padding:23px;
+  box-shadow:0 4px 15px #17255408;
+}
+.card h3 {color:var(--blue);margin:12px 0 8px}
+.card p {font-size:13px;color:#64748b;line-height:1.8}
+.card-icon {font-size:32px}
+.events-section {background:white;border-block:1px solid #eee2cd}
+.filters {
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+.filter {
+  border:1px solid #ddd;
+  background:white;
+  padding:9px 16px;
+  border-radius:25px;
+  font-size:12px;
+  font-weight:700;
+}
+.filter.active {background:var(--blue);color:white}
+.event-date {font-size:11px;color:#b66a12;font-weight:800}
+.small-btn {
+  display:block;
+  width:100%;
+  margin-top:15px;
+  background:var(--blue);
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:12px;
+  font-weight:700;
+}
+.people {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.person {
+  background:white;
+  border:1px solid #eee2cd;
+  border-radius:14px;
+  padding:15px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.avatar {
+  width:45px;
+  height:45px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:#e9edf8;
+  color:var(--blue);
+  display:grid;
+  place-items:center;
+  font-weight:800;
+}
+.person b {display:block;color:var(--blue);font-size:13px}
+.person small {color:#b66a12;font-size:11px}
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+.gallery-item {
+  min-height:180px;
+  border-radius:16px;
+  display:flex;
+  align-items:end;
+  padding:17px;
+  color:white;
+  font-weight:800;
+  background:linear-gradient(140deg,#163274,#526eaa);
+}
+.gallery-item:nth-child(2) {background:linear-gradient(140deg,#7a1c1c,#bd6a55)}
+.gallery-item:nth-child(3) {background:linear-gradient(140deg,#a65b0b,#edb04c)}
+.gallery-item:nth-child(4) {background:linear-gradient(140deg,#17604b,#54a58a)}
+footer {background:#10285d;color:white;padding:55px 20px 25px}
+.footer-grid {
+  max-width:1150px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:35px;
+  padding-bottom:30px;
+  border-bottom:1px solid #ffffff30;
+}
+footer h3 {color:#f5bd51}
+footer p {font-size:13px;line-height:1.8;color:#d9e3fa}
+footer a {color:white;text-decoration:underline}
+.copyright {text-align:center;font-size:12px;color:#bdcbe7;padding-top:20px}
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:#101b35bb;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+.modal.show {display:flex}
+.dialog {
+  background:white;
+  width:min(100%,440px);
+  max-height:90vh;
+  overflow:auto;
+  padding:25px;
+  border-radius:18px;
+}
+.dialog h3 {color:var(--blue)}
+.dialog input {
+  width:100%;
+  padding:12px;
+  margin:7px 0 13px;
+  border:1px solid #cbd5e1;
+  border-radius:9px;
+}
+.dialog label {font-size:13px;font-weight:700}
+.dialog button {
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:12px;
+  border-radius:9px;
+  font-weight:700;
+}
+.notice {
+  padding:12px;
+  background:#fff6dd;
+  color:#76500a;
+  border-radius:9px;
+  font-size:13px;
+}
+@media(max-width:850px) {
+  .nav-links {display:none}
+  .menu-btn {display:block}
+  .hero-inner {grid-template-columns:1fr;text-align:center}
+  .hero-card {max-width:350px;width:100%;margin:auto}
+  .cards {grid-template-columns:1fr}
+  .people {grid-template-columns:repeat(2,1fr)}
+  .footer-grid {grid-template-columns:1fr}
+}
+@media(max-width:500px) {
+  .people {grid-template-columns:1fr}
+  .gallery {grid-template-columns:repeat(2,1fr)}
+  .hero {padding:45px 17px}
+  section {padding:45px 15px}
+}
+</style>
 </head>
-<body class="bg-parchment text-slate-800 antialiased">
 
-  <!-- Top Prayer Flag Accent Bar -->
-  <div class="prayer-bar h-1.5 w-full sticky top-0 z-50"></div>
+<body>
+<div class="prayer-bar"></div>
 
-  <!-- Navigation -->
-  <header class="bg-white/95 backdrop-blur border-b border-amber-100 sticky top-1.5 z-40 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <a href="#home" class="flex items-center gap-3 group">
-        <div class="w-12 h-12 rounded-full ring-2 ring-gold p-0.5 bg-royal overflow-hidden shrink-0 shadow">
-          <img src="logo.png" alt="Sherpa Kyidug Denmark Logo" class="w-full h-full object-cover rounded-full"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-          <div class="hidden w-full h-full rounded-full bg-royal text-white flex-col items-center justify-center text-[7px] font-bold leading-tight text-center">
-            <span>SKD</span>
-            <span class="text-gold">2025</span>
-          </div>
-        </div>
-        <div>
-          <div class="font-extrabold text-royal text-base sm:text-lg leading-tight" data-i18n="brandName">Sherpa Kyidug Denmark</div>
-          <div class="text-xs text-slate-500 font-medium">Estd. 2025 &bull; CVR: 47030447</div>
-        </div>
-      </a>
-
-      <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-700">
-        <a href="#about" class="hover:text-maroon transition" data-i18n="navAbout">About</a>
-        <a href="#events" class="hover:text-maroon transition" data-i18n="navEvents">Events</a>
-        <a href="#committee" class="hover:text-maroon transition" data-i18n="navCommittee">Committee</a>
-        <a href="#gallery" class="hover:text-maroon transition" data-i18n="navGallery">Gallery</a>
-        <a href="#contact" class="hover:text-maroon transition" data-i18n="navContact">Contact</a>
-      </nav>
-
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Language Toggle -->
-        <div class="flex items-center bg-slate-100 rounded-full p-1 text-xs font-bold border border-slate-200">
-          <button id="btn-en" onclick="setLang('en')" class="px-3 py-1 rounded-full bg-royal text-white transition">EN</button>
-          <button id="btn-ne" onclick="setLang('ne')" class="px-3 py-1 rounded-full text-slate-600 hover:text-royal transition">नेपाली</button>
-        </div>
-        <button onclick="openModal('donate-modal')" class="hidden sm:inline-flex items-center gap-1.5 bg-maroon hover:bg-red-900 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow transition" data-i18n="btnDonate">
-          Donate
-        </button>
-        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Menu">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-      </div>
+<header>
+<div class="nav">
+  <a href="#home" class="brand">
+    <div class="logo">
+      <img src="logo.png" alt="Sherpa Kyidug Denmark logo"
+      onerror="this.style.display='none';this.parentElement.textContent='SKD 2025'">
     </div>
+    <span>Sherpa Kyidug Denmark</span>
+  </a>
 
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-3 text-sm font-semibold">
-      <a href="#about" onclick="toggleMobileMenu()" class="block py-1 hover:text-maroon" data-i18n="navAbout">About</a>
-      <a href="#events" onclick="toggleMobileMenu()" class="block py-1 hover:text-maroon" data-i18n="navEvents">Events</a>
-      <a href="#committee" onclick="toggleMobileMenu()" class="block py-1 hover:text-maroon" data-i18n="navCommittee">Committee</a>
-      <a href="#gallery" onclick="toggleMobileMenu()" class="block py-1 hover:text-maroon" data-i18n="navGallery">Gallery</a>
-      <a href="#contact" onclick="toggleMobileMenu()" class="block py-1 hover:text-maroon" data-i18n="navContact">Contact</a>
-      <button onclick="toggleMobileMenu(); openModal('donate-modal')" class="w-full bg-maroon text-white py-2 rounded-full font-bold" data-i18n="btnDonate">Donate</button>
+  <nav class="nav-links">
+    <a href="#about">About</a>
+    <a href="#events">Events</a>
+    <a href="#committee">Committee</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div style="display:flex;gap:8px;align-items:center">
+    <div class="lang">
+      <button id="en-btn" class="active">EN</button>
+      <button id="ne-btn">नेपाली</button>
     </div>
-  </header>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false">☰</button>
+  </div>
+</div>
 
-  <!-- Hero Section -->
-  <section id="home" class="relative overflow-hidden bg-gradient-to-br from-royal via-[#1d3f8f] to-maroon text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-        <span class="inline-flex items-center gap-2 bg-white/15 border border-white/25 backdrop-blur px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide">
-          <span class="w-2 h-2 rounded-full bg-gold"></span>
-          <span data-i18n="heroBadge">Registered Cultural Organisation in Denmark &bull; CVR: 47030447</span>
-        </span>
-        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight" data-i18n="heroTitle">
-          Preserving Sherpa Culture, Unity &amp; Buddhist Heritage in Denmark
-        </h1>
-        <p class="text-base sm:text-lg text-blue-100 max-w-2xl mx-auto lg:mx-0" data-i18n="heroSubtitle">
-          Sherpa Kyidug Denmark brings together Sherpa families and friends across Denmark to support one another, celebrate Losar and traditional festivals, and pass on our culture and Buddhist values to the next generation.
-        </p>
-        <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-2">
-          <a href="#events" class="bg-gold hover:bg-amber-400 text-slate-900 font-bold px-6 py-3 rounded-full shadow-lg transition" data-i18n="heroCtaEvents">Upcoming Events</a>
-          <button onclick="openModal('member-modal')" class="bg-white/15 hover:bg-white/25 border border-white/40 text-white font-bold px-6 py-3 rounded-full transition" data-i18n="heroCtaJoin">Become a Member</button>
-        </div>
-      </div>
+<nav class="mobile-menu" id="mobile-menu">
+  <a href="#about">About</a>
+  <a href="#events">Events</a>
+  <a href="#committee">Committee</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#contact">Contact</a>
+</nav>
+</header>
 
-      <!-- Profile Logo Card -->
-      <div class="lg:col-span-5 flex justify-center">
-        <div class="bg-white/10 backdrop-blur border border-white/20 rounded-3xl p-8 text-center max-w-sm w-full shadow-2xl">
-          <div class="w-40 h-40 mx-auto rounded-full ring-4 ring-gold p-1 bg-royal shadow-xl overflow-hidden mb-5">
-            <img src="logo.png" alt="Sherpa Kyidug Denmark Emblem" class="w-full h-full object-cover rounded-full"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="hidden w-full h-full rounded-full bg-royal border-2 border-white/40 flex-col items-center justify-center p-2">
-              <span class="text-gold text-xs font-bold tracking-widest uppercase">Estd. 2025</span>
-              <span class="text-white font-extrabold text-sm mt-1">SHERPA KYIDUG</span>
-              <span class="text-white font-bold text-xs">DENMARK</span>
-              <span class="text-blue-200 text-[10px] mt-1">CVR 47030447</span>
-            </div>
-          </div>
-          <h2 class="font-bold text-xl">शेर्पा किदुक डेनमार्क</h2>
-          <p class="text-blue-100 text-sm mt-1">Odense, Denmark &bull; Estd. 2025</p>
-          <p class="text-gold text-xs font-semibold mt-2">Tashi Delek &bull; བཀྲ་ཤིས་བདེ་ལེགས།</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="hero-inner">
+<div>
+  <span class="badge">Registered Cultural Organisation · CVR 47030447</span>
+  <h1 data-en="Preserving Sherpa Culture, Unity & Buddhist Heritage in Denmark"
+  data-ne="डेनमार्कमा शेर्पा संस्कृति, एकता र बौद्ध सम्पदाको संरक्षण">
+  Preserving Sherpa Culture, Unity & Buddhist Heritage in Denmark</h1>
 
-  <!-- About / Mission -->
-  <section id="about" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-3xl mx-auto mb-12">
-      <span class="text-saffron font-bold uppercase tracking-wider text-xs" data-i18n="aboutTag">Our Mission</span>
-      <h2 class="text-3xl font-extrabold text-royal mt-2" data-i18n="aboutTitle">United in Community, Rooted in Tradition</h2>
-      <p class="text-slate-600 mt-4 leading-relaxed" data-i18n="aboutDesc">
-        Founded in 2025 and officially registered in Denmark (CVR: 47030447), Sherpa Kyidug Denmark serves as a welcoming home for Sherpa people living in Denmark—fostering mutual support, celebrating sacred festivals, and safeguarding our language, music, and Buddhist religion.
+  <p data-en="Bringing Sherpa families and friends together across Denmark to support one another, celebrate Losar and traditional festivals, and pass our culture to the next generation."
+  data-ne="डेनमार्कमा बसोबास गर्ने शेर्पा परिवार र साथीहरूलाई एकताबद्ध गर्दै आपसी सहयोग, ल्होसार तथा परम्परागत संस्कृति र चाडपर्वको संरक्षण।">
+  Bringing Sherpa families and friends together across Denmark to support one another, celebrate Losar and traditional festivals, and pass our culture to the next generation.</p>
+
+  <a href="#events" class="btn btn-gold">Upcoming Events</a>
+  <button class="btn btn-white" data-modal="member">Become a Member</button>
+</div>
+
+<div class="hero-card">
+  <div class="hero-emblem">SHERPA<br>KYIDUG<br>DENMARK</div>
+  <h2 style="color:white;margin-top:20px">शेर्पा किदुक डेनमार्क</h2>
+  <p>Odense, Denmark · Est. 2025</p>
+  <p style="color:#f5bd51">Tashi Delek · བཀྲ་ཤིས་བདེ་ལེགས།</p>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">Our Mission</div>
+<h2>United in Community, Rooted in Tradition</h2>
+<p class="muted">Founded in 2025 and registered in Denmark (CVR: 47030447), Sherpa Kyidug Denmark welcomes Sherpa people living in Denmark, fostering mutual support and preserving our language, music and Buddhist heritage.</p>
+</div>
+
+<div class="cards">
+<div class="card">
+<div class="card-icon">🤝</div>
+<h3>Community Support</h3>
+<p>Helping fellow Sherpa residents and newcomers settle in Denmark with guidance, solidarity and mutual care.</p>
+</div>
+<div class="card">
+<div class="card-icon">🎊</div>
+<h3>Festivals & Culture</h3>
+<p>Celebrating Gyalpo Losar, Dumji and cultural gatherings with traditional dances, songs and cuisine.</p>
+</div>
+<div class="card">
+<div class="card-icon">🙏</div>
+<h3>Buddhist Heritage</h3>
+<p>Organizing prayers, pujas and teachings rooted in Himalayan Buddhism.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- EVENTS -->
+<section id="events" class="events-section">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">Community Calendar</div>
+<h2>Upcoming Events & Festivals</h2>
+<p class="muted">Join our community celebrations and gatherings in Denmark.</p>
+</div>
+
+<div class="filters">
+<button class="filter active" data-filter="all">All</button>
+<button class="filter" data-filter="festival">Festivals</button>
+<button class="filter" data-filter="puja">Puja & Prayers</button>
+<button class="filter" data-filter="community">Community</button>
+</div>
+
+<div class="cards" id="events-grid">
+<article class="card event" data-category="puja">
+<div class="event-date">FEBRUARY 7, 2027</div>
+<h3>Lhapso Puja</h3>
+<p>Community Lhapso Puja, incense offerings and prayers for peace, harmony and good fortune.</p>
+<p>📍 Søndergårds Haver Havekoloni 249, 5220 Odense</p>
+<button class="small-btn" data-rsvp="Lhapso Puja - February 7, 2027">RSVP Now</button>
+</article>
+
+<article class="card event" data-category="festival">
+<div class="event-date">FEBRUARY 2027</div>
+<h3>Gyalpo Losar Celebration</h3>
+<p>Celebrate the Sherpa New Year with prayers, Khapse, traditional dances and community dinner.</p>
+<p>📍 Odense, Denmark</p>
+<button class="small-btn" data-rsvp="Gyalpo Losar Celebration">RSVP Now</button>
+</article>
+
+<article class="card event" data-category="puja">
+<div class="event-date">MAY 2027</div>
+<h3>Buddha Jayanti (Saka Dawa)</h3>
+<p>Community prayer gathering celebrating the birth, enlightenment and parinirvana of Lord Buddha.</p>
+<p>📍 Odense, Denmark</p>
+<button class="small-btn" data-rsvp="Buddha Jayanti Puja">RSVP Now</button>
+</article>
+
+<article class="card event" data-category="community">
+<div class="event-date">JULY 2027</div>
+<h3>Summer Family Picnic & AGM</h3>
+<p>Outdoor games, shared lunch, cultural performances and community updates.</p>
+<p>📍 Odense, Denmark</p>
+<button class="small-btn" data-rsvp="Summer Family Picnic and AGM">RSVP Now</button>
+</article>
+</div>
+<p class="muted" style="text-align:center;margin-top:20px">Please confirm event details with the committee before attending.</p>
+</div>
+</section>
+
+<!-- COMMITTEE -->
+<section id="committee">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">Leadership</div>
+<h2>Executive Committee</h2>
+<p class="muted">Dedicated volunteers leading Sherpa Kyidug Denmark.</p>
+</div>
+
+<div class="people">
+<div class="person"><div class="avatar">PL</div><div><small>President</small><b>Pasang Lama Sherpa</b></div></div>
+<div class="person"><div class="avatar">KS</div><div><small>Vice President</small><b>Karma Sherpa</b></div></div>
+<div class="person"><div class="avatar">PK</div><div><small>General Secretary</small><b>Pasang Kaji Sherpa</b></div></div>
+<div class="person"><div class="avatar">AT</div><div><small>Secretary</small><b>Ang Tshering Sherpa</b></div></div>
+<div class="person"><div class="avatar">TS</div><div><small>Treasurer</small><b>Tenzi Sherpa</b></div></div>
+<div class="person"><div class="avatar">TS</div><div><small>Co-Treasurer</small><b>Tashi Sherpa</b></div></div>
+</div>
+
+<h3 style="color:var(--maroon);margin:35px 0 15px">General Members</h3>
+<div class="people">
+<div class="person"><div class="avatar">PY</div><b>Pema Yangji Sherpa</b></div>
+<div class="person"><div class="avatar">KG</div><b>Karma Gyalzen Sherpa</b></div>
+<div class="person"><div class="avatar">PR</div><b>Pemba Rinji Sherpa</b></div>
+<div class="person"><div class="avatar">DS</div><b>Dawa Sherpa</b></div>
+<div class="person"><div class="avatar">TS</div><b>Tenzi Sherpa</b></div>
+<div class="person"><div class="avatar">NL</div><b>Nima Lama</b></div>
+<div class="person"><div class="avatar">AD</div><b>Ang Dorji Sherpa</b></div>
+</div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="background:white">
+<div class="container">
+<div class="section-head">
+<div class="eyebrow">Memories</div>
+<h2>Community Photo Gallery</h2>
+<p class="muted">Add your real community photographs to these gallery spaces.</p>
+</div>
+<div class="gallery">
+<div class="gallery-item">Gyalpo Losar Gathering</div>
+<div class="gallery-item">Syabru Dance & Culture</div>
+<div class="gallery-item">Community Puja</div>
+<div class="gallery-item">Summer Picnic</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+<div class="footer-grid">
+<div>
+<h3>Sherpa Kyidug Denmark</h3>
+<p>शेर्पा किदुक डेनमार्क</p>
+<p>Non-profit cultural and community organisation preserving Sherpa culture and Buddhist heritage in Denmark.</p>
+</div>
+<div>
+<h3>Contact Information</h3>
+<p>📍 Odense, Denmark</p>
+<p>✉️ <a href="mailto:sherpaindenmark@gmail.com">sherpaindenmark@gmail.com</a></p>
+<p>CVR: 47030447</p>
+<p>Established 2025</p>
+</div>
+<div>
+<h3>Support Our Community</h3>
+<p>Your contributions help organize festivals, pujas and community support activities.</p>
+<button class="btn btn-gold" data-modal="donate">Donation Information</button>
+<button class="btn btn-white" data-modal="member">Become a Member</button>
+</div>
+</div>
+<div class="copyright">
+© <span id="year"></span> Sherpa Kyidug Denmark. All rights reserved.
+</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+<div class="dialog">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h3 id="modal-title">Information</h3>
+<button type="button" id="close-modal" aria-label="Close">✕</button>
+</div>
+<div id="modal-content"></div>
+</div>
+</div>
+
+<script>
+(() => {
+"use strict";
+
+const $ = selector => document.querySelector(selector);
+const $$ = selector => document.querySelectorAll(selector);
+
+$("#year").textContent = new Date().getFullYear();
+
+// Mobile menu
+$("#menu-btn").addEventListener("click", () => {
+  const menu = $("#mobile-menu");
+  const isOpen = menu.style.display === "block";
+  menu.style.display = isOpen ? "none" : "block";
+  $("#menu-btn").setAttribute("aria-expanded",String(!isOpen));
+});
+
+$$(".mobile-menu a").forEach(link => {
+  link.addEventListener("click", () => {
+    $("#mobile-menu").style.display = "none";
+    $("#menu-btn").setAttribute("aria-expanded","false");
+  });
+});
+
+// Language switching
+const translations = {
+en: {
+  "Upcoming Events":"Upcoming Events",
+  "Become a Member":"Become a Member",
+  "Our Mission":"Our Mission"
+},
+ne: {
+  "Upcoming Events":"आगामी कार्यक्रमहरू",
+  "Become a Member":"सदस्य बन्नुहोस्",
+  "Our Mission":"हाम्रो उद्देश्य"
+}
+};
+
+function setLanguage(language) {
+  document.documentElement.lang = language;
+
+  $$("[data-en]").forEach(el => {
+    el.textContent = el.dataset[language];
+  });
+
+  $("#en-btn").classList.toggle("active",language==="en");
+  $("#ne-btn").classList.toggle("active",language==="ne");
+}
+
+$("#en-btn").addEventListener("click",()=>setLanguage("en"));
+$("#ne-btn").addEventListener("click",()=>setLanguage("ne"));
+
+// Event filtering
+$$("[data-filter]").forEach(button => {
+  button.addEventListener("click", () => {
+    const category = button.dataset.filter;
+
+    $$("[data-filter]").forEach(b=>b.classList.toggle("active",b===button));
+
+    $$(".event").forEach(event => {
+      event.style.display =
+        category==="all" || event.dataset.category===category
+        ? "" : "none";
+    });
+  });
+});
+
+// Modal handling
+const modal = $("#modal");
+let previousFocus = null;
+
+function openModal(title, type, eventName="") {
+  previousFocus = document.activeElement;
+  $("#modal-title").textContent = title;
+  const content = $("#modal-content");
+
+  if(type==="donate") {
+    content.innerHTML = `
+      <p class="muted">
+        Support Sherpa Kyidug Denmark (CVR: 47030447).
+        Contact our committee for verified bank transfer
+        or MobilePay details.
       </p>
-    </div>
-
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="bg-white rounded-2xl p-6 shadow-sm border border-amber-100">
-        <div class="w-12 h-12 rounded-xl bg-blue-50 text-royal flex items-center justify-center text-2xl mb-4">&#129309;</div>
-        <h3 class="font-bold text-lg text-royal mb-2" data-i18n="pillar1Title">Community Support</h3>
-        <p class="text-slate-600 text-sm leading-relaxed" data-i18n="pillar1Desc">Helping fellow Sherpa residents and newcomers settle in Denmark with guidance, solidarity, and mutual care in times of joy and hardship.</p>
+      <div class="notice">
+        Please verify payment information directly with
+        the organisation before transferring money.
       </div>
-      <div class="bg-white rounded-2xl p-6 shadow-sm border border-amber-100">
-        <div class="w-12 h-12 rounded-xl bg-amber-50 text-saffron flex items-center justify-center text-2xl mb-4">&#127988;</div>
-        <h3 class="font-bold text-lg text-royal mb-2" data-i18n="pillar2Title">Festivals &amp; Culture</h3>
-        <p class="text-slate-600 text-sm leading-relaxed" data-i18n="pillar2Desc">Celebrating Gyalpo Losar, Dumji, and cultural gatherings with traditional Syabru dance, songs, cuisine, and attire.</p>
-      </div>
-      <div class="bg-white rounded-2xl p-6 shadow-sm border border-amber-100">
-        <div class="w-12 h-12 rounded-xl bg-red-50 text-maroon flex items-center justify-center text-2xl mb-4">&#128329;&#65039;</div>
-        <h3 class="font-bold text-lg text-royal mb-2" data-i18n="pillar3Title">Buddhist Heritage</h3>
-        <p class="text-slate-600 text-sm leading-relaxed" data-i18n="pillar3Desc">Organizing prayers, pujas, and teachings rooted in Himalayan Buddhism to preserve compassion, peace, and wisdom for future generations.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Events Calendar -->
-  <section id="events" class="py-16 sm:py-20 bg-white border-y border-amber-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-        <div>
-          <span class="text-saffron font-bold uppercase tracking-wider text-xs" data-i18n="eventsTag">Community Calendar</span>
-          <h2 class="text-3xl font-extrabold text-royal mt-2" data-i18n="eventsTitle">Upcoming Events &amp; Festivals</h2>
-        </div>
-        <div class="flex flex-wrap gap-2 text-xs font-bold">
-          <button onclick="filterEvents('all', this)" class="event-filter px-4 py-2 rounded-full bg-royal text-white transition" data-i18n="filterAll">All</button>
-          <button onclick="filterEvents('festival', this)" class="event-filter px-4 py-2 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-i18n="filterFestivals">Festivals</button>
-          <button onclick="filterEvents('puja', this)" class="event-filter px-4 py-2 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-i18n="filterPuja">Puja &amp; Prayers</button>
-          <button onclick="filterEvents('community', this)" class="event-filter px-4 py-2 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition" data-i18n="filterCommunity">Community</button>
-        </div>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-6" id="events-grid">
-                <article data-category="puja" class="event-card bg-parchment rounded-2xl p-6 border border-amber-100 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-xs font-bold mb-3">
-              <span class="bg-red-100 text-maroon px-3 py-1 rounded-full" data-i18n="catPuja">Puja &amp; Prayers</span>
-              <span class="text-slate-500">February 7, 2027</span>
-            </div>
-            <h3 class="font-bold text-lg text-royal mb-2" data-i18n="evLhapsoTitle">Lhapso Puja</h3>
-            <p class="text-sm text-slate-600 mb-4" data-i18n="evLhapsoDesc">Join Sherpa Kyidug Denmark for our community Lhapso Puja, incense offerings, and prayers for peace, harmony, and good fortune.</p>
-            <div class="text-xs text-slate-500 space-y-1">
-              <p>&#128205; Søndergårds Haver Havekoloni 249, 5220 Odense</p>
-            </div>
-          </div>
-          <button onclick="openRsvp('Lhapso Puja - Feb 7, 2027')" class="mt-5 w-full bg-royal hover:bg-blue-900 text-white text-sm font-bold py-2.5 rounded-xl transition" data-i18n="btnRsvp">RSVP Now</button>
-        </article>
-        <article data-category="festival" class="event-card bg-parchment rounded-2xl p-6 border border-amber-100 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-xs font-bold mb-3">
-              <span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full" data-i18n="catFestival">Festival</span>
-              <span class="text-slate-500">February 2027</span>
-            </div>
-            <h3 class="font-bold text-lg text-royal mb-2" data-i18n="ev1Title">Gyalpo Losar Celebration</h3>
-            <p class="text-sm text-slate-600 mb-4" data-i18n="ev1Desc">Join our annual Tibetan/Sherpa New Year celebration with prayers, Khapse, traditional dances, and community dinner.</p>
-            <div class="text-xs text-slate-500 space-y-1">
-              <p>&#128205; Odense, Denmark</p>
-            </div>
-          </div>
-          <button onclick="openRsvp('Gyalpo Losar Celebration')" class="mt-5 w-full bg-royal hover:bg-blue-900 text-white text-sm font-bold py-2.5 rounded-xl transition" data-i18n="btnRsvp">RSVP Now</button>
-        </article>
-
-        <article data-category="puja" class="event-card bg-parchment rounded-2xl p-6 border border-amber-100 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-xs font-bold mb-3">
-              <span class="bg-red-100 text-maroon px-3 py-1 rounded-full" data-i18n="catPuja">Puja &amp; Prayers</span>
-              <span class="text-slate-500">May 2027</span>
-            </div>
-            <h3 class="font-bold text-lg text-royal mb-2" data-i18n="ev2Title">Buddha Jayanti (Saka Dawa) Puja</h3>
-            <p class="text-sm text-slate-600 mb-4" data-i18n="ev2Desc">Community prayer gathering celebrating the birth, enlightenment, and parinirvana of Lord Buddha.</p>
-            <div class="text-xs text-slate-500 space-y-1">
-              <p>&#128205; Odense, Denmark</p>
-            </div>
-          </div>
-          <button onclick="openRsvp('Buddha Jayanti (Saka Dawa) Puja')" class="mt-5 w-full bg-royal hover:bg-blue-900 text-white text-sm font-bold py-2.5 rounded-xl transition" data-i18n="btnRsvp">RSVP Now</button>
-        </article>
-
-        <article data-category="community" class="event-card bg-parchment rounded-2xl p-6 border border-amber-100 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between text-xs font-bold mb-3">
-              <span class="bg-blue-100 text-royal px-3 py-1 rounded-full" data-i18n="catCommunity">Community</span>
-              <span class="text-slate-500">July 2027</span>
-            </div>
-            <h3 class="font-bold text-lg text-royal mb-2" data-i18n="ev3Title">Summer Family Picnic &amp; AGM</h3>
-            <p class="text-sm text-slate-600 mb-4" data-i18n="ev3Desc">Annual summer gathering with outdoor games, shared lunch, cultural performances, and community updates.</p>
-            <div class="text-xs text-slate-500 space-y-1">
-              <p>&#128205; Odense, Denmark</p>
-            </div>
-          </div>
-          <button onclick="openRsvp('Summer Family Picnic & AGM')" class="mt-5 w-full bg-royal hover:bg-blue-900 text-white text-sm font-bold py-2.5 rounded-xl transition" data-i18n="btnRsvp">RSVP Now</button>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Executive Committee & Members -->
-  <section id="committee" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-3xl mx-auto mb-12">
-      <span class="text-saffron font-bold uppercase tracking-wider text-xs" data-i18n="commTag">Leadership</span>
-      <h2 class="text-3xl font-extrabold text-royal mt-2" data-i18n="commTitle">Executive Committee &amp; Members</h2>
-      <p class="text-slate-600 mt-3 text-sm" data-i18n="commDesc">Dedicated volunteers leading Sherpa Kyidug Denmark (Estd. 2025 &bull; CVR: 47030447).</p>
-    </div>
-
-    <h3 class="text-lg font-bold text-maroon mb-4 border-b border-amber-200 pb-2" data-i18n="execHeading">Executive Committee</h3>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12" id="exec-grid"></div>
-
-    <h3 class="text-lg font-bold text-maroon mb-4 border-b border-amber-200 pb-2" data-i18n="memHeading">General Members</h3>
-    <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5" id="members-grid"></div>
-  </section>
-
-  <!-- Community Gallery -->
-  <section id="gallery" class="py-16 sm:py-20 bg-white border-t border-amber-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-saffron font-bold uppercase tracking-wider text-xs" data-i18n="galTag">Memories</span>
-        <h2 class="text-3xl font-extrabold text-royal mt-2" data-i18n="galTitle">Community Photo Gallery</h2>
-        <p class="text-slate-600 mt-2 text-sm" data-i18n="galDesc">Replace these cards with your real community event photos anytime.</p>
-      </div>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="aspect-square rounded-2xl bg-gradient-to-br from-royal to-blue-800 text-white p-5 flex flex-col justify-end shadow-sm">
-          <span class="text-xs font-bold text-gold">Losar</span>
-          <span class="font-bold text-sm mt-1">Gyalpo Losar Gathering</span>
-        </div>
-        <div class="aspect-square rounded-2xl bg-gradient-to-br from-maroon to-red-800 text-white p-5 flex flex-col justify-end shadow-sm">
-          <span class="text-xs font-bold text-gold">Tradition</span>
-          <span class="font-bold text-sm mt-1">Syabru Dance &amp; Culture</span>
-        </div>
-        <div class="aspect-square rounded-2xl bg-gradient-to-br from-amber-600 to-saffron text-white p-5 flex flex-col justify-end shadow-sm">
-          <span class="text-xs font-bold text-amber-100">Prayers</span>
-          <span class="font-bold text-sm mt-1">Community Puja</span>
-        </div>
-        <div class="aspect-square rounded-2xl bg-gradient-to-br from-emerald-700 to-teal-800 text-white p-5 flex flex-col justify-end shadow-sm">
-          <span class="text-xs font-bold text-emerald-100">Youth</span>
-          <span class="font-bold text-sm mt-1">Summer Picnic in Odense</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact & Footer -->
-  <footer id="contact" class="bg-royal text-white pt-16 pb-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10 pb-12 border-b border-white/15">
-      <div>
-        <div class="flex items-center gap-3 mb-4">
-          <div class="w-12 h-12 rounded-full ring-2 ring-gold p-0.5 bg-royal overflow-hidden shrink-0">
-            <img src="logo.png" alt="Logo" class="w-full h-full object-cover rounded-full"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="hidden w-full h-full rounded-full bg-royal border border-white/40 flex-col items-center justify-center text-[7px] font-bold">
-              <span>SKD</span><span class="text-gold">2025</span>
-            </div>
-          </div>
-          <div>
-            <h3 class="font-extrabold text-lg leading-tight">Sherpa Kyidug Denmark</h3>
-            <p class="text-xs text-blue-200">शेर्पा किदुक डेनमार्क</p>
-          </div>
-        </div>
-        <p class="text-sm text-blue-100 leading-relaxed" data-i18n="footerAbout">
-          Non-profit cultural and community organisation supporting Sherpa people in Denmark, preserving culture and Buddhist religion.
-        </p>
-      </div>
-
-      <div class="space-y-2.5 text-sm">
-        <h4 class="font-bold text-gold uppercase tracking-wider text-xs mb-3" data-i18n="contactHeading">Contact Information</h4>
-        <p>&#128205; <span data-i18n="addressText">Odense, Denmark</span></p>
-        <p>&#9993;&#65039; <a href="mailto:sherpaindenmark@gmail.com" class="underline hover:text-gold">sherpaindenmark@gmail.com</a></p>
-        <p>&#127970; CVR: 47030447 &bull; Estd. 2025</p>
-      </div>
-
-      <div class="space-y-3">
-        <h4 class="font-bold text-gold uppercase tracking-wider text-xs mb-3" data-i18n="supportHeading">Support Our Community</h4>
-        <p class="text-sm text-blue-100" data-i18n="supportDesc">Your contributions help us organize festivals, pujas, and community support activities in Denmark.</p>
-        <div class="flex flex-wrap gap-2 pt-1">
-          <button onclick="openModal('donate-modal')" class="bg-gold hover:bg-amber-400 text-slate-900 font-bold text-sm px-5 py-2 rounded-full transition" data-i18n="btnDonate">Donate</button>
-          <button onclick="openModal('member-modal')" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-sm px-5 py-2 rounded-full transition" data-i18n="heroCtaJoin">Become a Member</button>
-        </div>
-      </div>
-    </div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-center text-xs text-blue-200">
-      &copy; <span id="year"></span> Sherpa Kyidug Denmark (CVR: 47030447). All rights reserved.
-    </div>
-  </footer>
-
-  <!-- RSVP Modal -->
-  <div id="rsvp-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
-      <div class="flex justify-between items-center mb-4">
-        <h3 class="font-extrabold text-royal text-lg" id="rsvp-title">RSVP</h3>
-        <button onclick="closeModal('rsvp-modal')" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
-      </div>
-      <form onsubmit="submitForm(event, 'rsvp-modal', 'Thank you! Your RSVP has been recorded.')" class="space-y-4">
-        <input required type="text" placeholder="Full Name" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-royal outline-none" />
-        <input required type="tel" placeholder="Phone Number" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-royal outline-none" />
-        <input required type="number" min="1" value="1" placeholder="Number of Guests" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-royal outline-none" />
-        <button type="submit" class="w-full bg-royal hover:bg-blue-900 text-white font-bold py-2.5 rounded-xl transition">Confirm RSVP</button>
+      <p><b>Email:</b> sherpaindenmark@gmail.com</p>`;
+  } else {
+    content.innerHTML = `
+      <form id="request-form">
+        <label>Full Name
+          <input name="name" required autocomplete="name">
+        </label>
+        ${type==="member" ? `
+        <label>Email Address
+          <input name="email" type="email" required autocomplete="email">
+        </label>
+        ` : ""}
+        <label>Phone Number
+          <input name="phone" type="tel" required autocomplete="tel">
+        </label>
+        ${type==="member" ? `
+        <label>City in Denmark
+          <input name="city">
+        </label>
+        ` : `
+        <label>Number of Guests
+          <input name="guests" type="number" min="1" value="1" required>
+        </label>
+        `}
+        <button type="submit" style="width:100%;margin-top:10px">
+          Prepare Email Request
+        </button>
       </form>
-    </div>
-  </div>
+      <p class="muted">
+        Your information is not stored by this website.
+        Your email application will open to send your request.
+      </p>`;
 
-  <!-- Membership Modal -->
-  <div id="member-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
-      <div class="flex justify-between items-center mb-4">
-        <h3 class="font-extrabold text-royal text-lg" data-i18n="heroCtaJoin">Become a Member</h3>
-        <button onclick="closeModal('member-modal')" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
-      </div>
-      <form onsubmit="submitForm(event, 'member-modal', 'Thank you for applying! Our committee will contact you soon.')" class="space-y-4">
-        <input required type="text" placeholder="Full Name" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-royal outline-none" />
-        <input required type="email" placeholder="Email Address" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-royal outline-none" />
-        <input required type="tel" placeholder="Phone Number" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-royal outline-none" />
-        <input type="text" placeholder="City in Denmark (e.g., Odense)" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 text-sm focus:ring-2 focus:ring-royal outline-none" />
-        <button type="submit" class="w-full bg-maroon hover:bg-red-900 text-white font-bold py-2.5 rounded-xl transition">Submit Membership Request</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Donation Modal -->
-  <div id="donate-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
-      <div class="flex justify-between items-center mb-4">
-        <h3 class="font-extrabold text-maroon text-lg" data-i18n="btnDonate">Support / Donate</h3>
-        <button onclick="closeModal('donate-modal')" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
-      </div>
-      <p class="text-sm text-slate-600 mb-4">Support <strong>Sherpa Kyidug Denmark</strong> (CVR: 47030447, Odense, Denmark). Contact us for official bank transfer or MobilePay details:</p>
-      <div class="bg-parchment border border-amber-200 rounded-xl p-4 text-sm space-y-2 mb-5">
-        <p><strong>Organisation:</strong> Sherpa Kyidug Denmark</p>
-        <p><strong>CVR:</strong> 47030447</p>
-        <p><strong>Email:</strong> <a href="mailto:sherpaindenmark@gmail.com" class="text-royal underline">sherpaindenmark@gmail.com</a></p>
-        <p><strong>Location:</strong> Odense, Denmark</p>
-      </div>
-      <button onclick="closeModal('donate-modal')" class="w-full bg-royal text-white font-bold py-2.5 rounded-xl">Close</button>
-    </div>
-  </div>
-
-  <script>
-    const executive = [
-      { roleEn: "President", roleNe: "अध्यक्ष", nameEn: "Pasang Lama Sherpa", nameNe: "पासाङ लामा शेर्पा", phone: "52739115" },
-      { roleEn: "Vice President", roleNe: "उपाध्यक्ष", nameEn: "Karma Sherpa", nameNe: "कर्मा शेर्पा", phone: "71659143" },
-      { roleEn: "General Secretary", roleNe: "महासचिव", nameEn: "Pasang Kaji Sherpa", nameNe: "पासाङ काजी शेर्पा", phone: "91689712" },
-      { roleEn: "Secretary", roleNe: "सचिव", nameEn: "Ang Tshering Sherpa", nameNe: "आङ छिरिङ शेर्पा", phone: "91607213" },
-      { roleEn: "Treasurer", roleNe: "कोषाध्यक्ष", nameEn: "Tenzi Sherpa", nameNe: "तेन्जी शेर्पा", phone: "52906457" },
-      { roleEn: "Co-Treasurer", roleNe: "सह-कोषाध्यक्ष", nameEn: "Tashi Sherpa", nameNe: "टाशी शेर्पा", phone: "91418295" }
-    ];
-
-    const members = [
-      { nameEn: "Pema Yangji Sherpa", nameNe: "पेमा याङ्जी शेर्पा", phone: "42317417" },
-      { nameEn: "Karma Gyalzen Sherpa", nameNe: "कर्म ग्याल्जेन शेर्पा", phone: "42179027" },
-      { nameEn: "Pemba Rinji Sherpa", nameNe: "पेम्बा रिन्जी शेर्पा", phone: "91630553" },
-      { nameEn: "Dawa Sherpa", nameNe: "दावा शेर्पा", phone: "71465082" },
-      { nameEn: "Tenzi Sherpa", nameNe: "तेन्जी शेर्पा", phone: "31892516" },
-      { nameEn: "Nima Lama", nameNe: "ङिमा लामा", phone: "71529138" },
-      { nameEn: "Ang Dorji Sherpa", nameNe: "आङ दोर्जी शेर्पा", phone: "31892516" }
-    ];
-
-    const i18n = {
-      en: {Inside the en: { section (right below ev1Desc: ...), add:
-        brandName: "Sherpa Kyidug Denmark",
-        navAbout: "About",
-        navEvents: "Events",
-        navCommittee: "Committee",
-        navGallery: "Gallery",
-        navContact: "Contact",
-        btnDonate: "Donate",
-        heroBadge: "Registered Cultural Organisation in Denmark • CVR: 47030447",
-        heroTitle: "Preserving Sherpa Culture, Unity & Buddhist Heritage in Denmark",
-        heroSubtitle: "Sherpa Kyidug Denmark brings together Sherpa families and friends across Denmark to support one another, celebrate Losar and traditional festivals, and pass on our culture and Buddhist values to the next generation.",
-        heroCtaEvents: "Upcoming Events",
-        heroCtaJoin: "Become a Member",
-        aboutTag: "Our Mission",
-        aboutTitle: "United in Community, Rooted in Tradition",
-        aboutDesc: "Founded in 2025 and officially registered in Denmark (CVR: 47030447), Sherpa Kyidug Denmark serves as a welcoming home for Sherpa people living in Denmark—fostering mutual support, celebrating sacred festivals, and safeguarding our language, music, and Buddhist religion.",
-        pillar1Title: "Community Support",
-        pillar1Desc: "Helping fellow Sherpa residents and newcomers settle in Denmark with guidance, solidarity, and mutual care in times of joy and hardship.",
-        pillar2Title: "Festivals & Culture",
-        pillar2Desc: "Celebrating Gyalpo Losar, Dumji, and cultural gatherings with traditional Syabru dance, songs, cuisine, and attire.",
-        pillar3Title: "Buddhist Heritage",
-        pillar3Desc: "Organizing prayers, pujas, and teachings rooted in Himalayan Buddhism to preserve compassion, peace, and wisdom for future generations.",
-        eventsTag: "Community Calendar",
-        eventsTitle: "Upcoming Events & Festivals",
-        filterAll: "All",
-        filterFestivals: "Festivals",
-        filterPuja: "Puja & Prayers",
-        filterCommunity: "Community",
-        catFestival: "Festival",
-        catPuja: "Puja & Prayers",
-        catCommunity: "Community",
-        ev1Title: "Gyalpo Losar Celebration",
-        ev1Desc: "Join our annual Tibetan/Sherpa New Year celebration with prayers, Khapse, traditional dances, and community dinner.",
-        ev2Title: "Buddha Jayanti (Saka Dawa) Puja",
-        ev2Desc: "Community prayer gathering celebrating the birth, enlightenment, and parinirvana of Lord Buddha.",
-        ev3Title: "Summer Family Picnic & AGM",
-        ev3Desc: "Annual summer gathering with outdoor games, shared lunch, cultural performances, and community updates.",
-        btnRsvp: "RSVP Now",
-        commTag: "Leadership",
-        commTitle: "Executive Committee & Members",
-        commDesc: "Dedicated volunteers leading Sherpa Kyidug Denmark (Estd. 2025 • CVR: 47030447).",
-        execHeading: "Executive Committee",
-        memHeading: "General Members",
-        memberRole: "Member",
-        galTag: "Memories",
-        galTitle: "Community Photo Gallery",
-        galDesc: "Replace these cards with your real community event photos anytime.",
-        footerAbout: "Non-profit cultural and community organisation supporting Sherpa people in Denmark, preserving culture and Buddhist religion.",
-        contactHeading: "Contact Information",
-        addressText: "Odense, Denmark",
-        supportHeading: "Support Our Community",
-        supportDesc: "Your contributions help us organize festivals, pujas, and community support activities in Denmark."
-      },
-      ne: {        evLhapsoTitle: "ल्हाप्सो पूजा",
-        evLhapsoDesc: "शान्ति, सद्भाव र शुभ कामनाका लागि शेर्पा किदुक डेनमार्कको सामुदायिक ल्हाप्सो पूजा तथा प्रार्थना कार्यक्रममा सहभागी हुनुहोस्।",
-        brandName: "शेर्पा किदुक डेनमार्क",
-        navAbout: "हाम्रो बारेमा",
-        navEvents: "कार्यक्रमहरू",
-        navCommittee: "कार्यसमिति",
-        navGallery: "ग्यालरी",
-        navContact: "सम्पर्क",
-        btnDonate: "सहयोग / दान",
-        heroBadge: "डेनमार्कमा दर्ता सांस्कृतिक संस्था • CVR: 47030447",
-        heroTitle: "डेनमार्कमा शेर्पा संस्कृति, एकता र बौद्ध धर्मको संरक्षण",
-        heroSubtitle: "शेर्पा किदुक डेनमार्कले डेनमार्कमा बसोबास गर्ने शेर्पा परिवार र साथीहरूलाई एकताबद्ध गर्दै आपसी सहयोग, ल्होसार लगायत चाडपर्वहरूको संरक्षण र बौद्ध धर्म तथा परम्पराको प्रवर्द्धन गर्दछ।",
-        heroCtaEvents: "आगामी कार्यक्रमहरू",
-        heroCtaJoin: "सदस्य बन्नुहोस्",
-        aboutTag: "हाम्रो उद्देश्य",
-        aboutTitle: "समुदायमा एकता, परम्परामा जरा",
-        aboutDesc: "सन् २०२५ मा स्थापना भई डेनमार्कमा आधिकारिक रूपमा दर्ता (CVR: 47030447) भएको शेर्पा किदुक डेनमार्कले यहाँ बसोबास गर्ने शेर्पा समुदायबीच आपसी सहयोग, सांस्कृतिक संरक्षण र बौद्ध धर्मको रक्षा गर्दछ।",
-        pillar1Title: "आपसी सहयोग",
-        pillar1Desc: "सुख-दुःखमा साथ दिँदै डेनमार्कमा बसोबास गर्ने र नयाँ आउने शेर्पा समुदायलाई मार्गदर्शन र सहयोग प्रदान गर्ने।",
-        pillar2Title: "चाडपर्व र संस्कृति",
-        pillar2Desc: "ग्याल्पो ल्होसार, डुम्जी र सांस्कृतिक कार्यक्रमहरू परम्परागत स्याब्रु नाच, गीत, खानपान र भेषभूषासहित मनाउने।",
-        pillar3Title: "बौद्ध धर्म र सम्पदा",
-        pillar3Desc: "हिमाली बौद्ध धर्ममा आधारित पूजापाठ, प्रार्थना र शिक्षाहरू आयोजना गरी करुणा र शान्तिको सन्देश फैलाउने।",
-        eventsTag: "कार्यक्रम तालिका",
-        eventsTitle: "आगामी कार्यक्रम र चाडपर्वहरू",
-        filterAll: "सबै",
-        filterFestivals: "चाडपर्व",
-        filterPuja: "पूजा र प्रार्थना",
-        filterCommunity: "समुदाय",
-        catFestival: "चाडपर्व",
-        catPuja: "पूजा र प्रार्थना",
-        catCommunity: "समुदाय",
-        ev1Title: "ग्याल्पो ल्होसार समारोह",
-        ev1Desc: "प्रार्थना, खाप्से, परम्परागत नाच र सामुदायिक भोजसहित वार्षिक ल्होसार उत्सवमा सहभागी हुनुहोस्।",
-        ev2Title: "बुद्ध जयन्ती (साका दावा) पूजा",
-        ev2Desc: "भगवान बुद्धको जन्म, बुद्धत्व र महापरिनिर्वाणको अवसरमा सामुदायिक पूजा तथा प्रार्थना सभा।",
-        ev3Title: "ग्रीष्मकालीन वनभोज र साधारण सभा",
-        ev3Desc: "खेलकुद, सांस्कृतिक प्रस्तुति र सामुदायिक छलफलसहितको वार्षिक परिवार भेटघाट कार्यक्रम।",
-        btnRsvp: "सहभागिता जनाउनुहोस्",
-        commTag: "नेतृत्व",
-        commTitle: "कार्यसमिति र सदस्यहरू",
-        commDesc: "शेर्पा किदुक डेनमार्क (स्थापना: २०२५ • CVR: 47030447) का समर्पित स्वयंसेवक पदाधिकारीहरू।",
-        execHeading: "कार्यकारी समिति",
-        memHeading: "साधारण सदस्यहरू",
-        memberRole: "सदस्य",
-        galTag: "सम्झनाहरू",
-        galTitle: "सामुदायिक फोटो ग्यालरी",
-        galDesc: "तपाईंले पछि यहाँ समुदायका वास्तविक कार्यक्रमका फोटोहरू राख्न सक्नुहुन्छ।",
-        footerAbout: "डेनमार्कमा बसोबास गर्ने शेर्पा समुदायको सहयोग, संस्कृति र बौद्ध धर्म संरक्षणमा समर्पित गैर-नाफामूलक संस्था।",
-        contactHeading: "सम्पर्क विवरण",
-        addressText: "ओडेन्से, डेनमार्क (Odense, Denmark)",
-        supportHeading: "समुदायलाई सहयोग गर्नुहोस्",
-        supportDesc: "तपाईंको सहयोगले डेनमार्कमा चाडपर्व, पूजापाठ र सामुदायिक कार्यक्रमहरू आयोजना गर्न मद्दत गर्दछ।"
-      }
-    };
-
-    let currentLang = 'en';
-
-    function renderPeople() {
-      const execGrid = document.getElementById('exec-grid');
-      execGrid.innerHTML = executive.map(p => {
-        const name = currentLang === 'en' ? p.nameEn : p.nameNe;
-        const role = currentLang === 'en' ? p.roleEn : p.roleNe;
-        const initials = p.nameEn.split(' ').map(w => w[0]).slice(0, 2).join('');
-        return `
-          <div class="bg-white rounded-2xl p-5 shadow-sm border border-amber-100 flex items-center gap-4">
-            <div class="w-14 h-14 rounded-full bg-royal text-gold font-extrabold flex items-center justify-center text-lg shrink-0 shadow">${initials}</div>
-            <div>
-              <div class="text-xs font-bold text-saffron uppercase tracking-wide">${role}</div>
-              <div class="font-bold text-royal">${name}</div>
-              <a href="tel:+45${p.phone}" class="text-xs text-slate-600 hover:text-maroon font-medium">&#128222; ${p.phone}</a>
-            </div>
-          </div>`;
-      }).join('');
-
-      const memGrid = document.getElementById('members-grid');
-      const memRole = i18n[currentLang].memberRole;
-      memGrid.innerHTML = members.map(m => {
-        const name = currentLang === 'en' ? m.nameEn : m.nameNe;
-        const initials = m.nameEn.split(' ').map(w => w[0]).slice(0, 2).join('');
-        return `
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-amber-100 flex items-center gap-3">
-            <div class="w-11 h-11 rounded-full bg-amber-50 text-maroon border border-amber-200 font-bold flex items-center justify-center text-sm shrink-0">${initials}</div>
-            <div class="min-w-0">
-              <div class="text-[11px] font-semibold text-slate-500">${memRole}</div>
-              <div class="font-bold text-sm text-royal truncate">${name}</div>
-              <a href="tel:+45${m.phone}" class="text-xs text-slate-600 hover:text-maroon">&#128222; ${m.phone}</a>
-            </div>
-          </div>`;
-      }).join('');
-    }
-
-    function setLang(lang) {
-      currentLang = lang;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (i18n[lang][key]) el.textContent = i18n[lang][key];
-      });
-      document.getElementById('btn-en').className = lang === 'en'
-        ? 'px-3 py-1 rounded-full bg-royal text-white transition'
-        : 'px-3 py-1 rounded-full text-slate-600 hover:text-royal transition';
-      document.getElementById('btn-ne').className = lang === 'ne'
-        ? 'px-3 py-1 rounded-full bg-royal text-white transition'
-        : 'px-3 py-1 rounded-full text-slate-600 hover:text-royal transition';
-      renderPeople();
-    }
-
-    function filterEvents(cat, btn) {
-      document.querySelectorAll('.event-filter').forEach(b => {
-        b.className = 'event-filter px-4 py-2 rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
-      });
-      btn.className = 'event-filter px-4 py-2 rounded-full bg-royal text-white transition';
-      document.querySelectorAll('.event-card').forEach(card => {
-        card.style.display = (cat === 'all' || card.dataset.category === cat) ? 'flex' : 'none';
-      });
-    }
-
-    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
-    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-    function openRsvp(title) {
-      document.getElementById('rsvp-title').textContent = 'RSVP: ' + title;
-      openModal('rsvp-modal');
-    }
-    function submitForm(e, modalId, msg) {
+    $("#request-form").addEventListener("submit",e=>{
       e.preventDefault();
-      e.target.reset();
-      closeModal(modalId);
-      alert(msg);
-    }
-    function toggleMobileMenu() {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
-    }
 
-    document.getElementById('year').textContent = new Date().getFullYear();
-    renderPeople();
-  </script>
+      const data = new FormData(e.target);
+      let body = type==="member"
+        ? "Membership Request\n"
+        : "RSVP: "+eventName+"\n";
+
+      for(const [key,value] of data.entries()) {
+        body += key+": "+value+"\n";
+      }
+
+      const subject = type==="member"
+        ? "Membership Request - Sherpa Kyidug Denmark"
+        : "RSVP - "+eventName;
+
+      const url = "mailto:sherpaindenmark@gmail.com?subject="
+        +encodeURIComponent(subject)
+        +"&body="+encodeURIComponent(body);
+
+      window.location.href = url;
+    });
+  }
+
+  modal.classList.add("show");
+  $("#close-modal").focus();
+}
+
+function closeModal() {
+  modal.classList.remove("show");
+  if(previousFocus) previousFocus.focus();
+}
+
+$("#close-modal").addEventListener("click",closeModal);
+
+modal.addEventListener("click",e=>{
+  if(e.target===modal) closeModal();
+});
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape") closeModal();
+});
+
+$$("[data-modal]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const type=button.dataset.modal;
+    openModal(
+      type==="donate"?"Donation Information":"Membership Request",
+      type
+    );
+  });
+});
+
+$$("[data-rsvp]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    openModal("RSVP Registration","rsvp",button.dataset.rsvp);
+  });
+});
+
+})();
+</script>
 </body>
 </html>
